@@ -2,7 +2,7 @@
 
 Paying less isn't just about the headline fee.
 
-PayPath compares what actually lands after percentage fees, fixed charges and FX conversion — then ranks payment routes by recipient net proceeds.
+PayPath compares what actually lands after Paystack/Flutterwave local fees, fee caps, VAT and FX conversion — then ranks routes by merchant net proceeds.
 
 Built for #zurahack · Fintech & Payments
 
