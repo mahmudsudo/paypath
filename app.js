@@ -1,9 +1,9 @@
-import{DEFAULT_ROUTES,compareRoutes,formatMoney}from'./route-engine.js';
+import{NGN_ROUTES,GENERIC_ROUTES,compareRoutes,formatMoney}from'./route-engine.js';
 const $=id=>document.getElementById(id),amount=$('amount'),source=$('source-currency'),destination=$('destination'),fx=$('fx-rate');
-let routes=DEFAULT_ROUTES.map(r=>({...r}));
+let routes=(source.value==='NGN'?NGN_ROUTES:GENERIC_ROUTES).map(r=>({...r}));
 const symbols={NGN:'₦',USD:'$',GBP:'£',EUR:'€'},locales={NGN:'en-NG',USD:'en-US',GBP:'en-GB',EUR:'de-DE'};
 function assumptions(){
- $('assumption-list').innerHTML=routes.map(r=>`<div class="assumption"><strong>${r.name}</strong><label for="fee-rate-${r.id}">Variable fee (%)</label><input id="fee-rate-${r.id}" type="number" min="0" max="99.9" step=".1" value="${(r.rate*100).toFixed(1)}" data-id="${r.id}" data-field="rate"><label for="fee-fixed-${r.id}">Fixed fee (${source.value})</label><input id="fee-fixed-${r.id}" type="number" min="0" step="1" value="${r.fixed}" data-id="${r.id}" data-field="fixed"></div>`).join('');
+ $('assumption-list').innerHTML=routes.map(r=>`<div class="assumption"><strong>${r.name}</strong><div class="assumption-note">${r.feeNote||'Editable fee assumption'}</div>${r.sourceUrl?'<a class="source-link" href="'+r.sourceUrl+'" target="_blank" rel="noreferrer">Official pricing ↗</a>':''}<label for="fee-rate-${r.id}">Variable fee (%)</label><input id="fee-rate-${r.id}" type="number" min="0" max="99.9" step=".1" value="${(r.rate*100).toFixed(1)}" data-id="${r.id}" data-field="rate"><label for="fee-fixed-${r.id}">Fixed fee (${source.value})</label><input id="fee-fixed-${r.id}" type="number" min="0" step="1" value="${r.fixed}" data-id="${r.id}" data-field="fixed"></div>`).join('');
  $('assumption-list').querySelectorAll('input').forEach(el=>el.addEventListener('change',e=>{const t=e.target,r=routes.find(x=>x.id===t.dataset.id),v=Number(t.value);if(!Number.isFinite(v)||v<0||(t.dataset.field==='rate'&&v>=100)){t.value=t.dataset.field==='rate'?r.rate*100:r.fixed;return}r[t.dataset.field]=t.dataset.field==='rate'?v/100:v;render()}));
 }
 function render(){
@@ -13,5 +13,6 @@ function render(){
  }catch(e){$('best-name').textContent='Check your inputs';$('best-detail').textContent=e.message;$('best-net').textContent='—';$('route-list').innerHTML=''}
 }
 $('compare-form').addEventListener('submit',e=>{e.preventDefault();render()});
-[source,destination,amount,fx].forEach(el=>el.addEventListener('change',()=>{$('source-symbol').textContent=symbols[source.value];assumptions();render()}));
+source.addEventListener('change',()=>{$('source-symbol').textContent=symbols[source.value];routes=(source.value==='NGN'?NGN_ROUTES:GENERIC_ROUTES).map(r=>({...r}));assumptions();render()});
+[destination,amount,fx].forEach(el=>el.addEventListener('change',render));
 assumptions();render();
