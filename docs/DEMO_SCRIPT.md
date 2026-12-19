@@ -8,13 +8,13 @@ Record the live app in one continuous browser capture. Keep the full video under
 "Comparing payment routes by headline percentage hides fixed fees and FX. What matters is what the recipient actually receives."
 
 **0:12–0:30 — Enter a transfer**
-Open PayPath. Enter an amount, choose NGN as source currency and USD as destination currency. Set an example FX rate and explain that this is a user-entered quote, not a live market feed.
+Open PayPath. Enter ₦250,000, keep NGN as source currency, and choose USD as the destination. Set an example FX rate and explain that this is a user-entered quote, not a live market feed.
 
 **0:30–0:55 — Compare**
-Show the four routes and the net amount, fee and effective fee percentage. Point out that PayPath ranks by net destination proceeds, not the smallest headline percentage.
+Show Paystack and Flutterwave's published NGN local-collection profiles, the direct-transfer assumption and the editable custom route. Point out Paystack's ₦2,000 cap and Flutterwave's VAT, then show the net destination amount and effective fee ranking.
 
 **0:55–1:15 — Change assumptions**
-Edit one route's percentage or fixed fee. Change the FX rate. Show the ranking and recipient amount update immediately.
+Edit the custom route's percentage or fixed fee. Change the FX rate. Show the ranking and amount you receive update immediately.
 
 **1:15–1:35 — Explain the safeguards**
 Show the illustrative-assumption label and explain that the app does not connect to bank accounts, initiate payments or claim live provider pricing.
